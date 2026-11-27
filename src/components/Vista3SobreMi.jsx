@@ -3,33 +3,30 @@
  * VISTA 3: SECCIÓN "SOBRE MÍ" — PONCE.ART
  * ============================================================================
  * ¿PARA QUÉ SIRVE ESTE ARCHIVO?
- * Muestra tu fotografía como artista, tu biografía y las 3 características:
- * Especialidad, Ubicación e Inspiración.
- *
- * ¿DÓNDE SE EDITA EL TEXTO O TU FOTO PERSONAL?
- * En `src/config/datosWeb.js` -> sección `sobreMi`.
+ * Muestra tu fotografía como artista, tu biografía y las 3 características,
+ * centrando armónicamente los elementos en celular y en 2 columnas en tablet/PC.
  */
 import React from 'react';
 import { IconoWeb } from './IconosWeb';
 
 export function Vista3SobreMi({ datos }) {
   return (
-    <section id="sobre-mi" className="bg-[#0E0E10] py-16 sm:py-20 border-b border-white/10">
+    <section id="sobre-mi" className="bg-[#0E0E10] py-14 sm:py-20 border-b border-white/10">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
           {/* Columna Izquierda: Foto del Artista */}
           <div className="md:col-span-5">
-            <div className="overflow-hidden rounded-xl border border-[#D5B895]/30 bg-[#141416] shadow-2xl">
+            <div className="mx-auto max-w-sm md:max-w-none overflow-hidden rounded-xl border border-[#D5B895]/30 bg-[#141416] shadow-2xl">
               <img
                 src={datos.fotoArtista}
                 alt="Jelvis J. Ponce E. - Artista"
-                className="h-72 sm:h-80 w-full object-cover object-center"
+                className="h-64 sm:h-80 w-full object-cover object-center"
               />
             </div>
           </div>
 
           {/* Columna Derecha: Biografía y Detalles */}
-          <div className="md:col-span-7 space-y-5 text-left">
+          <div className="md:col-span-7 space-y-5 text-center md:text-left">
             <h2 className="font-serif text-3xl sm:text-4xl text-[#F5F2EB]">
               {datos.titulo}
             </h2>
@@ -38,7 +35,7 @@ export function Vista3SobreMi({ datos }) {
               {datos.biografia}
             </p>
 
-            <div className="space-y-3 pt-2 border-t border-white/10">
+            <div className="space-y-3 pt-2 border-t border-white/10 text-left inline-block md:block">
               {datos.detalles.map((item, idx) => (
                 <div key={idx} className="flex items-center gap-3 text-sm sm:text-base">
                   <span className="text-[#D5B895] shrink-0">
@@ -57,4 +54,3 @@ export function Vista3SobreMi({ datos }) {
     </section>
   );
 }
-

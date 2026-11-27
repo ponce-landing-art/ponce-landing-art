@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jelvis J. Ponce E. | Ponce.Art — Vista Previa Web Profesional</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+    .font-serif-lux { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-script-lux { font-family: 'Great Vibes', cursive; }
+
+    .btn-champagne {
+      background: linear-gradient(180deg, #E5CCB0 0%, #C6A37B 100%);
+      color: #161310;
+      box-shadow: 0 4px 20px -4px rgba(213, 184, 149, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:hover {
+      background: linear-gradient(180deg, #F0DEC6 0%, #D4B48D 100%);
+      box-shadow: 0 8px 28px -3px rgba(213, 184, 149, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .gallery-surface {
+      background: radial-gradient(ellipse at top, #1D1C1A 0%, #0E0E10 65%, #09090A 100%);
+    }
+    .dark-luxury-card {
+      background: linear-gradient(180deg, rgba(28, 27, 26, 0.88) 0%, rgba(16, 16, 18, 0.96) 100%);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Animaciones suaves y responsivas (sin desbordar en pantallas pequeñas) */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (min-width: 1024px) {
+      .reveal-left { transform: translateX(-40px); }
+      .reveal-right { transform: translateX(40px); }
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.94) translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+    }
+
+    .delay-100 { transition-delay: 100ms; }
+    .delay-200 { transition-delay: 200ms; }
+    .delay-300 { transition-delay: 300ms; }
+    .delay-400 { transition-delay: 400ms; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .gold-line-grow {
+      width: 0;
+      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+    }
+    .is-visible .gold-line-grow,
+    .gold-line-grow.is-visible {
+      width: 5.5rem;
+    }
+  </style>
+</head>
+<body class="bg-[#0B0B0C] text-[#F5F2EB] antialiased">
+
+  <!-- Barra superior de progreso de lectura al hacer scroll -->
+  <div class="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-[#8C6D3F] via-[#E5CCB0] to-[#D5B895] shadow-[0_0_12px_#D5B895] transition-all duration-75"></div>
+  </div>
+
+  <!-- ====================================================================
+       VISTA 1: MENÚ SUPERIOR Y PORTADA PRINCIPAL (HERO RESPONSIVO)
+       ==================================================================== -->
+  <div id="inicio" class="relative bg-[#0B0B0C] overflow-hidden border-b border-white/10">
+    <div class="pointer-events-none absolute -top-24 left-1/3 h-80 w-80 sm:h-96 sm:w-96 rounded-full bg-[#D5B895]/[0.07] blur-[120px]"></div>
+
+    <!-- Barra de navegación limpia: sin textos partidos y con menú desplegable en "PA" y en el botón de 3 puntos "•••" -->
+    <header class="fixed top-0 left-0 right-0 z-50 border-b border-white/10 bg-[#0B0B0C]/95 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 sm:py-3.5">
+        <!-- Izquierda: Logo PA (abre el menú al hacer clic) + Nombre en una sola línea (whitespace-nowrap) -->
+        <button
+          type="button"
+          onclick="toggleDropdownMenu()"
+          title="Haz clic para desplegar el menú"
+          class="flex items-center gap-2.5 sm:gap-3 group text-left shrink-0 cursor-pointer focus:outline-none"
+        >
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[#D5B895]/40 bg-[#151518] font-script-lux text-2xl sm:text-3xl text-[#D5B895] leading-none group-hover:border-[#D5B895] group-hover:scale-105 transition">
+            PA
+          </span>
+          <div class="border-l border-white/15 pl-2.5 sm:pl-3 whitespace-nowrap">
+            <div class="font-serif-lux text-sm sm:text-lg font-semibold tracking-[0.14em] sm:tracking-[0.18em] text-[#F5F2EB] group-hover:text-[#D5B895] transition-colors">
+              JELVIS J. PONCE E.
+            </div>
+            <div class="text-[11px] sm:text-xs tracking-[0.12em] text-[#A8A298]">
+              Artista de Dibujo
+            </div>
+          </div>
+        </button>
+
+        <!-- Derecha: Botón Solicitar Retrato (sin partir texto) + Botón de 3 puntos (•••) para desplegar el menú -->
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <a
+            href="#cotizador"
+            class="btn-champagne hidden sm:inline-flex items-center gap-2 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0"
+          >
+            <span>✏️ Solicitar un Retrato</span>
+          </a>
+
+          <!-- Botón de 3 puntos (•••) para abrir/cerrar el menú -->
+          <button
+            type="button"
+            onclick="toggleDropdownMenu()"
+            aria-label="Desplegar menú de secciones"
+            title="Menú de secciones"
+            class="flex h-10 items-center justify-center gap-1.5 rounded-full border border-[#D5B895]/40 bg-[#151518] px-3.5 text-[#D5B895] hover:border-[#D5B895] hover:bg-[#D5B895]/15 transition cursor-pointer shrink-0"
+          >
+            <span id="dots-icon" class="text-lg font-bold tracking-widest leading-none">•••</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menú Desplegable (Se abre al dar clic en los 3 puntos "•••" o en el logo "PA") -->
+      <div
+        id="dropdown-menu"
+        class="hidden border-t border-[#D5B895]/20 bg-[#111114]/98 backdrop-blur-xl px-4 py-4 sm:px-6 shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+      >
+        <div class="mx-auto max-w-6xl space-y-3">
+          <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-[#D5B895] px-1">
+            <span>Navegación del Sitio</span>
+            <button onclick="toggleDropdownMenu()" class="text-[#A8A298] hover:text-white cursor-pointer">✕ Cerrar</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-sm text-center">
+            <a href="#inicio" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Inicio</a>
+            <a href="#galeria" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Galería</a>
+            <a href="#sobre-mi" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Sobre mí</a>
+            <a href="#servicios" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Servicios</a>
+            <a href="#proceso" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Proceso</a>
+            <a href="#cotizador" onclick="toggleDropdownMenu()" class="rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Cotizar Obra</a>
+            <a href="#contacto" onclick="toggleDropdownMenu()" class="col-span-2 sm:col-span-2 lg:col-span-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5 text-[#F5F2EB] hover:border-[#D5B895] hover:text-[#D5B895] transition whitespace-nowrap">Contacto</a>
+          </div>
+          <a
+            href="#cotizador"
+            onclick="toggleDropdownMenu()"
+            class="btn-champagne sm:hidden flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold whitespace-nowrap"
+          >
+            <span>✏️ Solicitar un Retrato</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenido Hero: Centrado armonioso en Móvil/Tablet y alineado a 2 columnas en PC -->
+    <div class="relative mx-auto max-w-6xl px-4 pt-24 pb-10 sm:px-6 sm:pt-28 lg:pt-32 lg:pb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Columna de Texto: Centrada en móvil/tablet, izquierda en escritorio -->
+        <div class="lg:col-span-6 space-y-4 sm:space-y-5 z-10 text-center lg:text-left reveal-left">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#D5B895]/30 bg-[#D5B895]/10 px-3.5 py-1 text-xs uppercase tracking-[0.18em] text-[#E5CCB0]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#D5B895] animate-ping"></span>
+            Arte Original Hecho a Mano · Panamá
+          </div>
+
+          <p class="font-serif-lux text-xl sm:text-2xl lg:text-3xl text-[#E5E0D5]">Hola, soy</p>
+          <h1 class="font-script-lux text-5xl sm:text-6xl lg:text-7xl text-[#F5F2EB] leading-tight">
+            Jelvis J. Ponce E.
+          </h1>
+          <h2 class="font-serif-lux text-lg sm:text-xl lg:text-2xl text-[#D5B895] leading-snug max-w-md mx-auto lg:mx-0">
+            Artista de Dibujo en Grafito especializado en Hiperrealismo
+          </h2>
+          <div class="h-px bg-[#D5B895]/70 gold-line-grow mx-auto lg:mx-0"></div>
+          <p class="text-sm sm:text-base text-[#B8B2A6] max-w-md mx-auto lg:mx-0 leading-relaxed">
+            Transformo momentos, personas y emociones en obras de arte hechas a mano.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a href="#galeria" class="btn-champagne inline-flex items-center justify-center gap-2 rounded-full px-7 py-3 text-sm sm:text-base font-medium min-w-[160px]">
+              <span>Ver Galería</span><span>›</span>
+            </a>
+            <a href="#cotizador" class="inline-flex items-center justify-center gap-2 rounded-full border border-[#D5B895]/40 bg-white/[0.03] px-6 py-3 text-sm sm:text-base text-[#E5E0D5] hover:border-[#D5B895] hover:bg-[#D5B895]/10 transition min-w-[160px]">
+              <span>Cotizar Obra</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna de Imagen: Proporción equilibrada en celular, tablet y PC -->
+        <div class="lg:col-span-6 relative reveal-right delay-100">
+          <div class="relative mx-auto max-w-sm sm:max-w-md lg:max-w-none overflow-hidden rounded-2xl border border-[#D5B895]/25 shadow-[0_0_60px_rgba(0,0,0,0.9)] group">
+            <img
+              id="hero-parallax-img"
+              src="./public/galeria/retratos/retrato-pareja-principal.jpg"
+              alt="Jelvis J. Ponce E."
+              class="w-full h-[300px] sm:h-[380px] lg:h-[440px] object-cover object-center grayscale contrast-125 transition-transform duration-700 group-hover:scale-105"
+            />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#0B0B0C] via-transparent to-transparent opacity-60"></div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B0B0C] via-transparent to-transparent opacity-55"></div>
+
+            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 rounded-xl border border-[#D5B895]/40 bg-[#0B0B0C]/85 backdrop-blur px-3 py-1.5 sm:px-3.5 sm:py-2 text-xs text-[#E5CCB0] animate-float">
+              ✨ Grafito Hiperrealista · 100% a mano
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Sellos de Garantía: 2x2 armónico en móvil/tablet y 4 en fila en PC -->
+      <div class="mt-10 sm:mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 border-t border-white/10 pt-7 sm:pt-8 text-center">
+        <div class="reveal-up delay-100 rounded-xl md:rounded-none border border-white/5 md:border-0 md:border-r md:border-white/10 bg-white/[0.015] md:bg-transparent p-3.5 md:p-2 space-y-1.5">
+          <div class="text-[#D5B895] text-xl sm:text-2xl">✏️</div>
+          <p class="font-serif-lux text-sm sm:text-base text-[#E5E0D5] leading-snug">Retratos<br/>Personalizados</p>
+        </div>
+        <div class="reveal-up delay-200 rounded-xl md:rounded-none border border-white/5 md:border-0 md:border-r md:border-white/10 bg-white/[0.015] md:bg-transparent p-3.5 md:p-2 space-y-1.5">
+          <div class="text-[#D5B895] text-xl sm:text-2xl">🖼️</div>
+          <p class="font-serif-lux text-sm sm:text-base text-[#E5E0D5] leading-snug">Hiperrealismo<br/>en Grafito</p>
+        </div>
+        <div class="reveal-up delay-300 rounded-xl md:rounded-none border border-white/5 md:border-0 md:border-r md:border-white/10 bg-white/[0.015] md:bg-transparent p-3.5 md:p-2 space-y-1.5">
+          <div class="text-[#D5B895] text-xl sm:text-2xl">🎖️</div>
+          <p class="font-serif-lux text-sm sm:text-base text-[#E5E0D5] leading-snug">Piezas Únicas<br/>y Originales</p>
+        </div>
+        <div class="reveal-up delay-400 rounded-xl md:rounded-none border border-white/5 md:border-0 bg-white/[0.015] md:bg-transparent p-3.5 md:p-2 space-y-1.5">
+          <div class="text-[#D5B895] text-xl sm:text-2xl">🚚</div>
+          <p class="font-serif-lux text-sm sm:text-base text-[#E5E0D5] leading-snug">Envíos<br/>(Panamá y exterior)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       VISTA 2: GALERÍA DE OBRAS (1 col en móvil, 2 en tablet, 3 en PC)
+       ==================================================================== -->
+  <section id="galeria" class="gallery-surface py-14 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2.5 reveal-up">
+        <span class="text-xs uppercase tracking-[0.22em] text-[#D5B895]">Portafolio Selecto</span>
+        <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Galería de Obras</h2>
+        <p class="text-xs sm:text-base text-[#B8B2A6]">
+          Una colección de retratos y creaciones en grafito, donde cada trazo cuenta una historia.
+        </p>
+      </div>
+
+      <div id="filtros-galeria" class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 reveal-up delay-100"></div>
+      <div id="grid-galeria" class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Modal Lightbox Responsivo -->
+  <div id="lightbox-modal" onclick="cerrarLightbox()" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/90 p-4 backdrop-blur-sm">
+    <div onclick="event.stopPropagation()" class="relative max-w-xl w-full rounded-2xl border border-[#D5B895]/40 bg-[#121214] p-4 sm:p-5 shadow-2xl">
+      <button onclick="cerrarLightbox()" class="absolute top-3 right-3 rounded-full bg-black/80 px-3 py-1 text-xs text-[#D5B895] hover:bg-[#D5B895] hover:text-black transition">
+        ✕ Cerrar
+      </button>
+      <img id="lightbox-img" src="" class="max-h-[60vh] w-full object-contain rounded-lg grayscale contrast-125" />
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/10 pt-3">
+        <div>
+          <span id="lightbox-cat" class="text-xs uppercase tracking-widest text-[#D5B895]"></span>
+          <h3 id="lightbox-title" class="font-serif-lux text-lg sm:text-xl text-white"></h3>
+        </div>
+        <a href="#cotizador" onclick="cerrarLightbox()" class="btn-champagne rounded-full px-5 py-2 text-xs font-semibold text-center">
+          Cotizar similar ›
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       VISTA 3: SOBRE MÍ (Armónico en Móvil, Tablet y Escritorio)
+       ==================================================================== -->
+  <section id="sobre-mi" class="bg-[#0E0E10] py-14 sm:py-20 border-b border-white/10 overflow-hidden">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 items-center">
+        <div class="md:col-span-5 reveal-left">
+          <div class="mx-auto max-w-sm md:max-w-none overflow-hidden rounded-xl border border-[#D5B895]/30 bg-[#141416] shadow-2xl group">
+            <img src="./public/galeria/retratos/retrato-pareja-principal.jpg" alt="Sobre mí" class="h-64 sm:h-80 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105" />
+          </div>
+        </div>
+        <div class="md:col-span-7 space-y-4 sm:space-y-5 text-center md:text-left reveal-right delay-100">
+          <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Sobre mí</h2>
+          <p class="text-sm sm:text-base leading-relaxed text-[#C8C2B6]">
+            Soy Jelvis J. Ponce E. (Ponce.Art), artista panameño apasionado por el dibujo en grafito y el hiperrealismo. A través del lápiz busco capturar la esencia, la emoción y los detalles que hacen única a cada persona y momento, entregando cada pieza con su Certificado de Autenticidad oficial.
+          </p>
+          <div class="space-y-2.5 pt-2 border-t border-white/10 text-sm sm:text-base text-left inline-block md:block">
+            <p>✏️ <strong class="text-[#F5F2EB]">Especialidad:</strong> <span class="text-[#B8B2A6]">Dibujo en grafito (hiperrealismo)</span></p>
+            <p>📍 <strong class="text-[#F5F2EB]">Ubicación:</strong> <span class="text-[#B8B2A6]">Panamá</span></p>
+            <p>🤍 <strong class="text-[#F5F2EB]">Inspiración:</strong> <span class="text-[#B8B2A6]">Personas, cultura y vida cotidiana</span></p>
+          </div>
+
+          <div id="stats-counter" class="grid grid-cols-3 gap-2.5 sm:gap-3 pt-4 border-t border-white/10 text-center">
+            <div class="rounded-xl border border-white/10 bg-[#141417] p-2.5 sm:p-3">
+              <div class="font-serif-lux text-xl sm:text-3xl font-bold text-[#D5B895]"><span class="counter" data-target="100">0</span>%</div>
+              <div class="text-[11px] sm:text-xs text-[#A8A298]">Hecho a Mano</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#141417] p-2.5 sm:p-3">
+              <div class="font-serif-lux text-xl sm:text-3xl font-bold text-[#D5B895]">+<span class="counter" data-target="80">0</span>h</div>
+              <div class="text-[11px] sm:text-xs text-[#A8A298]">Detalle por Obra</div>
+            </div>
+            <div class="rounded-xl border border-white/10 bg-[#141417] p-2.5 sm:p-3">
+              <div class="font-serif-lux text-xl sm:text-3xl font-bold text-[#D5B895]">1/1</div>
+              <div class="text-[11px] sm:text-xs text-[#A8A298]">Certificado QR</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       VISTA 4: SERVICIOS (Armonía en Móvil, Tablet y PC)
+       ==================================================================== -->
+  <section id="servicios" class="gallery-surface py-14 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+      <div class="reveal-up">
+        <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Servicios</h2>
+        <p class="mt-2 text-xs sm:text-base text-[#B8B2A6] max-w-xl mx-auto">
+          Puedo crear para ti una obra única y personalizada, con calidad y gran nivel de detalle.
+        </p>
+      </div>
+
+      <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-md md:max-w-none mx-auto">
+        <div class="reveal-up delay-100 group overflow-hidden rounded-xl border border-[#D5B895]/40 bg-[#DFD3C3] text-[#1A1714] shadow-xl transition-all duration-300 hover:-translate-y-2">
+          <div class="overflow-hidden h-48">
+            <img src="./public/galeria/personas/retrato-nina.jpg" class="h-full w-full object-cover grayscale contrast-125 transition-transform duration-500 group-hover:scale-110" />
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-serif-lux text-xl font-bold text-[#181512]">Retratos Personalizados</h3>
+            <p class="text-xs sm:text-sm text-[#4A433B]">De personas, familia o seres queridos.</p>
+          </div>
+        </div>
+
+        <div class="reveal-up delay-200 group overflow-hidden rounded-xl border border-[#D5B895]/40 bg-[#DFD3C3] text-[#1A1714] shadow-xl transition-all duration-300 hover:-translate-y-2">
+          <div class="overflow-hidden h-48">
+            <img src="./public/galeria/animales/mascota-perro.jpg" class="h-full w-full object-cover grayscale contrast-125 transition-transform duration-500 group-hover:scale-110" />
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-serif-lux text-xl font-bold text-[#181512]">Retratos de Mascotas</h3>
+            <p class="text-xs sm:text-sm text-[#4A433B]">Capturo la esencia y personalidad de tu mascota.</p>
+          </div>
+        </div>
+
+        <div class="reveal-up delay-300 group overflow-hidden rounded-xl border border-[#D5B895]/40 bg-[#DFD3C3] text-[#1A1714] shadow-xl transition-all duration-300 hover:-translate-y-2">
+          <div class="overflow-hidden h-48">
+            <img src="./public/galeria/paisajes/panama-viejo.jpg" class="h-full w-full object-cover grayscale contrast-125 transition-transform duration-500 group-hover:scale-110" />
+          </div>
+          <div class="p-5 space-y-1.5">
+            <h3 class="font-serif-lux text-xl font-bold text-[#181512]">Obras por Encargo</h3>
+            <p class="text-xs sm:text-sm text-[#4A433B]">Paisajes, arquitectura, cultura panameña y más.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       VISTA 5: PROCESO DE TRABAJO (Cuadrícula 2x2 en Móvil/Tablet y 4 en PC)
+       ==================================================================== -->
+  <section id="proceso" class="bg-[#111113] py-14 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+      <div class="reveal-up">
+        <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Proceso de Trabajo</h2>
+        <p class="mt-2 text-xs sm:text-base text-[#B8B2A6]">Así convierto tu idea en una obra de arte:</p>
+      </div>
+
+      <div class="mt-10 sm:mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div class="reveal-scale delay-100 flex flex-col items-center group">
+          <div class="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gradient-to-b from-[#E5CCB0] to-[#C6A37B] text-[#181512] text-xl sm:text-2xl shadow-[0_0_25px_rgba(213,184,149,0.25)] transition-transform duration-300 group-hover:scale-110">📄</div>
+          <h3 class="mt-3.5 font-serif-lux text-lg sm:text-xl font-semibold"><span class="text-[#D5B895]">1</span> Solicitud</h3>
+          <p class="mt-1 text-xs sm:text-sm text-[#A8A298] max-w-[180px]">Cuéntame tu idea y referencia.</p>
+        </div>
+
+        <div class="reveal-scale delay-200 flex flex-col items-center group">
+          <div class="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gradient-to-b from-[#E5CCB0] to-[#C6A37B] text-[#181512] text-xl sm:text-2xl shadow-[0_0_25px_rgba(213,184,149,0.25)] transition-transform duration-300 group-hover:scale-110">🖼️</div>
+          <h3 class="mt-3.5 font-serif-lux text-lg sm:text-xl font-semibold"><span class="text-[#D5B895]">2</span> Boceto</h3>
+          <p class="mt-1 text-xs sm:text-sm text-[#A8A298] max-w-[180px]">Te muestro el avance inicial.</p>
+        </div>
+
+        <div class="reveal-scale delay-300 flex flex-col items-center group">
+          <div class="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gradient-to-b from-[#E5CCB0] to-[#C6A37B] text-[#181512] text-xl sm:text-2xl shadow-[0_0_25px_rgba(213,184,149,0.25)] transition-transform duration-300 group-hover:scale-110">✏️</div>
+          <h3 class="mt-3.5 font-serif-lux text-lg sm:text-xl font-semibold"><span class="text-[#D5B895]">3</span> Desarrollo</h3>
+          <p class="mt-1 text-xs sm:text-sm text-[#A8A298] max-w-[180px]">Trabajo el dibujo con detalle y realismo.</p>
+        </div>
+
+        <div class="reveal-scale delay-400 flex flex-col items-center group">
+          <div class="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gradient-to-b from-[#E5CCB0] to-[#C6A37B] text-[#181512] text-xl sm:text-2xl shadow-[0_0_25px_rgba(213,184,149,0.25)] transition-transform duration-300 group-hover:scale-110">📦</div>
+          <h3 class="mt-3.5 font-serif-lux text-lg sm:text-xl font-semibold"><span class="text-[#D5B895]">4</span> Entrega</h3>
+          <p class="mt-1 text-xs sm:text-sm text-[#A8A298] max-w-[180px]">Recibe tu obra lista y protegida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       VISTA 6: COTIZADOR DINÁMICO EN UNA SOLA VISTA (100% Responsivo)
+       ==================================================================== -->
+  <section id="cotizador" class="gallery-surface py-14 sm:py-20 border-b border-white/10">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <div class="text-center space-y-2 reveal-up">
+        <span class="inline-block rounded-full border border-[#D5B895]/40 bg-[#D5B895]/10 px-4 py-1 text-xs uppercase tracking-[0.2em] text-[#D5B895]">
+          Calculadora Interactiva
+        </span>
+        <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Cotiza tu Obra Personalizada</h2>
+        <p class="text-xs sm:text-base text-[#B8B2A6]">
+          Selecciona las opciones en un solo vistazo y presiona Cotizar para desplegar el valor aproximado.
+        </p>
+      </div>
+
+      <div class="mt-8 sm:mt-10 dark-luxury-card rounded-2xl border border-[#D5B895]/30 p-5 sm:p-8 shadow-2xl space-y-6 reveal-up delay-100">
+        <div id="cotizador-controles" class="space-y-6"></div>
+        <div class="pt-2 text-center">
+          <button onclick="mostrarResultadoCotizacion()" class="btn-champagne w-full sm:w-auto rounded-full px-10 py-3.5 text-sm sm:text-base font-semibold cursor-pointer">
+            ✏️ Cotizar Obra Ahora
+          </button>
+        </div>
+        <div id="cotizador-resultado" class="hidden transition-all duration-500"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       VISTA 7: CONTACTO
+       ==================================================================== -->
+  <section id="contacto" class="bg-[#0B0B0C] pt-14 pb-12 sm:pt-20">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6">
+      <div class="text-center space-y-2 reveal-up">
+        <h2 class="font-serif-lux text-3xl sm:text-4xl text-[#F5F2EB]">Contacto</h2>
+        <p class="text-xs sm:text-base text-[#B8B2A6]">¿Te gustaría un retrato personalizado?</p>
+      </div>
+      <div class="mt-8 sm:mt-10 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <div class="md:col-span-7 space-y-4 reveal-left">
+          <input type="text" placeholder="Nombre" class="w-full rounded-xl border border-[#D5B895]/25 bg-[#151518] px-4 py-3 text-sm text-[#F5F2EB] focus:border-[#D5B895] focus:outline-none transition" />
+          <input type="email" placeholder="Correo electrónico" class="w-full rounded-xl border border-[#D5B895]/25 bg-[#151518] px-4 py-3 text-sm text-[#F5F2EB] focus:border-[#D5B895] focus:outline-none transition" />
+          <textarea rows="4" placeholder="Mensaje" class="w-full rounded-xl border border-[#D5B895]/25 bg-[#151518] px-4 py-3 text-sm text-[#F5F2EB] focus:border-[#D5B895] focus:outline-none transition"></textarea>
+          <button class="btn-champagne w-full sm:w-auto rounded-full px-8 py-3 text-sm font-semibold">✈️ Enviar Mensaje</button>
+        </div>
+        <div class="md:col-span-5 rounded-2xl border border-[#D5B895]/30 bg-[#121215] p-6 space-y-4 text-sm reveal-right delay-100">
+          <div><span class="text-[#A8A298] text-xs block">WhatsApp</span>+507 6000-0000</div>
+          <div><span class="text-[#A8A298] text-xs block">Correo</span>contacto@ponceart.com</div>
+          <div><span class="text-[#A8A298] text-xs block">Instagram / TikTok</span>@_ponce.art</div>
+          <div><span class="text-[#A8A298] text-xs block">Ubicación</span>Panamá</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Menú desplegable al dar clic en los 3 puntos "•••" o en el logo "PA"
+    function toggleDropdownMenu() {
+      const menu = document.getElementById('dropdown-menu');
+      const icon = document.getElementById('dots-icon');
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        icon.textContent = '✕';
+      } else {
+        menu.classList.add('hidden');
+        icon.textContent = '•••';
+      }
+    }
+
+    // Galería interactiva
+    const categorias = ["Todo", "Retratos", "Personas", "Animales", "Cultura", "Paisajes"];
+    const obras = [
+      { titulo: "Amor Eterno — Retrato de Pareja", categoria: "Retratos", tecnica: "Grafito sobre papel de algodón", img: "./public/galeria/retratos/retrato-pareja-principal.jpg" },
+      { titulo: "Mirada Fiel — Golden Retriever", categoria: "Animales", tecnica: "Textura hiperrealista en grafito", img: "./public/galeria/animales/mascota-perro.jpg" },
+      { titulo: "Inocencia — Retrato Infantil", categoria: "Personas", tecnica: "Retrato en grafito hecho a mano", img: "./public/galeria/personas/retrato-nina.jpg" },
+      { titulo: "Fauna Silvestre — Iguana", categoria: "Animales", tecnica: "Estudio de escamas y detalle", img: "./public/galeria/animales/iguana-textura.jpg" },
+      { titulo: "Historia Viva — Panamá Viejo", categoria: "Paisajes", tecnica: "Arquitectura histórica en grafito", img: "./public/galeria/paisajes/panama-viejo.jpg" },
+      { titulo: "Orgullo y Tradición — La Pollera", categoria: "Cultura", tecnica: "Orfebrería y encajes en grafito", img: "./public/galeria/cultura/empollerada-panama.jpg" }
+    ];
+    let catActiva = "Todo";
+
+    function abrirLightbox(idx) {
+      const filtradas = catActiva === "Todo" ? obras : obras.filter(o => o.categoria === catActiva);
+      const obra = filtradas[idx];
+      if (!obra) return;
+      document.getElementById('lightbox-img').src = obra.img;
+      document.getElementById('lightbox-cat').textContent = obra.categoria;
+      document.getElementById('lightbox-title').textContent = obra.titulo;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderGaleria() {
+      document.getElementById('filtros-galeria').innerHTML = categorias.map(c => `
+        <button onclick="catActiva='${c}';renderGaleria()" class="rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-medium transition cursor-pointer ${catActiva===c ? 'btn-champagne scale-105' : 'border border-[#D5B895]/30 bg-[#171615] text-[#D6D1C7] hover:border-[#D5B895]'}">${c}</button>
+      `).join('');
+
+      const filtradas = catActiva === "Todo" ? obras : obras.filter(o => o.categoria === catActiva);
+      // En móvil y tablet el título siempre es visible abajo de cada foto; en PC aparece al pasar el cursor
+      document.getElementById('grid-galeria').innerHTML = filtradas.map((o, i) => `
+        <div onclick="abrirLightbox(${i})" style="transition-delay: ${i * 80}ms" class="reveal-scale group cursor-pointer overflow-hidden rounded-xl border border-[#D5B895]/25 bg-[#121214] shadow-lg hover:border-[#D5B895] transition-all duration-300">
+          <div class="relative h-60 sm:h-64 overflow-hidden">
+            <img src="${o.img}" class="h-full w-full object-cover grayscale contrast-125 transition-transform duration-700 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+              <span class="text-xs uppercase tracking-widest text-[#D5B895]">${o.categoria}</span>
+              <h3 class="font-serif-lux text-lg text-white font-semibold">${o.titulo}</h3>
+              <p class="text-xs text-[#D6D1C7]">${o.tecnica} · Toca para ampliar 🔍</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      observarElementosReveal();
+    }
+
+    // Cotizador
+    const estadoCot = { tamano: 0, tecnica: 0, estilo: 1, sujetos: 0 };
+    const tamanos = [
+      { nombre: "Pequeño", medidas: "21 × 28 cm (Carta)", base: 90, tiempo: "1 a 2 semanas" },
+      { nombre: "Mediano", medidas: "30 × 40 cm (A3)", base: 150, tiempo: "2 a 3 semanas" },
+      { nombre: "Grande", medidas: "40 × 50 cm", base: 230, tiempo: "3 a 4 semanas" },
+      { nombre: "Gran Formato", medidas: "50 × 70 cm", base: 340, tiempo: "4 a 6 semanas" }
+    ];
+    const tecnicas = [
+      { nombre: "Grafito (Blanco y Negro)", pct: 0 },
+      { nombre: "Color Profesional", pct: 30 }
+    ];
+    const estilos = [
+      { nombre: "Realismo Artístico", pct: 0 },
+      { nombre: "Hiperrealismo de Colección", pct: 35 }
+    ];
+    const sujetos = [
+      { nombre: "1 Sujeto", extra: 0 },
+      { nombre: "2 Sujetos", extra: 45 },
+      { nombre: "3 Sujetos", extra: 90 },
+      { nombre: "4 o más", extra: 135 }
+    ];
+
+    function renderCotizador() {
+      document.getElementById('cotizador-controles').innerHTML = `
+        <div>
+          <label class="block font-serif-lux text-base sm:text-lg mb-2">1. Tamaño:</label>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+            ${tamanos.map((t, i) => `<button onclick="estadoCot.tamano=${i};renderCotizador()" class="rounded-xl p-3 text-left border transition cursor-pointer ${estadoCot.tamano===i?'border-[#D5B895] bg-[#D5B895]/15':'border-white/10 bg-[#121214] hover:border-[#D5B895]/40'}"><div class="font-serif-lux font-semibold text-sm sm:text-base">${t.nombre}</div><div class="text-xs text-[#D5B895]">${t.medidas}</div></button>`).join('')}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block font-serif-lux text-base sm:text-lg mb-2">2. Técnica:</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${tecnicas.map((t, i) => `<button onclick="estadoCot.tecnica=${i};renderCotizador()" class="rounded-xl p-3 text-left border transition cursor-pointer ${estadoCot.tecnica===i?'border-[#D5B895] bg-[#D5B895]/15':'border-white/10 bg-[#121214] hover:border-[#D5B895]/40'}"><div class="font-serif-lux font-semibold text-sm sm:text-base">${t.nombre}</div></button>`).join('')}
+            </div>
+          </div>
+          <div>
+            <label class="block font-serif-lux text-base sm:text-lg mb-2">3. Estilo:</label>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${estilos.map((e, i) => `<button onclick="estadoCot.estilo=${i};renderCotizador()" class="rounded-xl p-3 text-left border transition cursor-pointer ${estadoCot.estilo===i?'border-[#D5B895] bg-[#D5B895]/15':'border-white/10 bg-[#121214] hover:border-[#D5B895]/40'}"><div class="font-serif-lux font-semibold text-sm sm:text-base">${e.nombre}</div></button>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block font-serif-lux text-base sm:text-lg mb-2">4. Cantidad de Personas / Mascotas / Objetos:</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${sujetos.map((s, i) => `<button onclick="estadoCot.sujetos=${i};renderCotizador()" class="rounded-xl p-3 text-center border transition cursor-pointer ${estadoCot.sujetos===i?'border-[#D5B895] bg-[#D5B895]/15':'border-white/10 bg-[#121214] hover:border-[#D5B895]/40'}"><div class="font-serif-lux font-semibold text-sm sm:text-base">${s.nombre}</div></button>`).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function mostrarResultadoCotizacion() {
+      const t = tamanos[estadoCot.tamano];
+      const tec = tecnicas[estadoCot.tecnica];
+      const est = estilos[estadoCot.estilo];
+      const suj = sujetos[estadoCot.sujetos];
+      const base = t.base + suj.extra;
+      const total = Math.round(base + base * (tec.pct / 100) + base * (est.pct / 100));
+      const res = document.getElementById('cotizador-resultado');
+      res.className = "mt-6 rounded-2xl border border-[#D5B895]/50 bg-[#0B0B0C] p-5 sm:p-6 space-y-4 shadow-[0_0_30px_rgba(213,184,149,0.2)]";
+      res.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 text-center sm:text-left">
+          <div>
+            <span class="text-xs uppercase tracking-widest text-[#D5B895]">Resumen de tu Cotización</span>
+            <h3 class="font-serif-lux text-xl sm:text-2xl text-white">${est.nombre} · ${tec.nombre}</h3>
+            <p class="text-xs text-[#B8B2A6]">Tamaño: ${t.nombre} (${t.medidas}) · ${suj.nombre}</p>
+          </div>
+          <div class="rounded-xl border border-[#D5B895]/40 bg-[#D5B895]/10 px-6 py-3 text-center">
+            <div class="text-xs uppercase text-[#D5B895]">Valor Aproximado</div>
+            <div class="font-serif-lux text-3xl font-bold text-white">$${total} USD</div>
+          </div>
+        </div>
+        <div class="text-xs text-[#C8C2B6] text-center sm:text-left">⏱️ Tiempo estimado: ${t.tiempo} · 🎖️ Incluye Certificado de Autenticidad con QR</div>
+      `;
+    }
+
+    // IntersectionObserver para animaciones al hacer scroll
+    let observerReveal;
+    function observarElementosReveal() {
+      if (observerReveal) observerReveal.disconnect();
+      observerReveal = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+          } else {
+            entry.target.classList.remove('is-visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale, .gold-line-grow').forEach((el) => {
+        observerReveal.observe(el);
+      });
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.counter').forEach((counter) => {
+            const target = +counter.getAttribute('data-target');
+            let count = 0;
+            const step = Math.ceil(target / 30);
+            const timer = setInterval(() => {
+              count += step;
+              if (count >= target) {
+                counter.textContent = target;
+                clearInterval(timer);
+              } else {
+                counter.textContent = count;
+              }
+            }, 30);
+          });
+        }
+      });
+    }, { threshold: 0.35 });
+
+    const statsEl = document.getElementById('stats-counter');
+    if (statsEl) counterObserver.observe(statsEl);
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = progress + '%';
+
+      const heroImg = document.getElementById('hero-parallax-img');
+      if (heroImg && scrollTop < 700) {
+        heroImg.style.transform = `translateY(${scrollTop * 0.10}px) scale(1.03)`;
+      }
+    });
+
+    renderGaleria();
+    renderCotizador();
+    observarElementosReveal();
+  </script>
+</body>
+</html>
