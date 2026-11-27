@@ -49,10 +49,10 @@ export const datosArtista = {
       nombre: "Sitio Web Oficial & Portafolio",
       usuario: "www.ponceart.com",
       descripcion: "Catálogo exclusivo de obras originales y cotizaciones",
-      url: "https://tupaginaweb.com", // <-- Pon aquí tu web cuando la tengas lista
+      url: "https://www.ponceart.com", // <-- Pon aquí tu web cuando la tengas lista
       icono: "web",
       destacado: false,
-      activo: false, // <-- Cambia a `true` cuando quieras mostrar tu página web
+      activo: true, // <-- Cambia a `true` cuando quieras mostrar tu página web
     },
     {
       id: "whatsapp",
