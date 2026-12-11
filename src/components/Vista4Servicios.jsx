@@ -23,19 +23,19 @@ export function Vista4Servicios({ datos }) {
           {datos.subtitulo}
         </p>
 
-        {/* Las 3 tarjetas de servicios */}
-        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        {/* Las 2 tarjetas de servicios centradas */}
+        <div className="mt-10 mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
           {datos.tarjetas.map((item) => (
             <div
               key={item.id}
               className="group overflow-hidden rounded-xl border border-[#D5B895]/40 bg-[#DFD3C3] text-[#1A1714] shadow-xl transition-transform duration-300 hover:-translate-y-1"
             >
               {/* Foto superior en blanco y negro */}
-              <div className="h-48 sm:h-52 w-full overflow-hidden bg-[#18181B]">
+              <div className="h-60 sm:h-64 w-full overflow-hidden bg-[#18181B]">
                 <img
                   src={item.imagen}
                   alt={item.titulo}
-                  className="h-full w-full object-cover object-center grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-cover object-top grayscale contrast-125 transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
 

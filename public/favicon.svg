@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F0DEC6" />
+      <stop offset="50%" stop-color="#D5B895" />
+      <stop offset="100%" stop-color="#B89365" />
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="#141417" stroke="url(#gold)" stroke-width="2.5" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-style="italic"
+    font-weight="700"
+    font-size="29"
+    letter-spacing="-1"
+    fill="url(#gold)"
+  >PA</text>
+</svg>

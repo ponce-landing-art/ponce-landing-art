@@ -23,8 +23,8 @@ export const datosWeb = {
     fraseInspiradora: "Transformo momentos, personas y emociones en obras de arte hechas a mano.",
     textoBotonHero: "Ver Galería",
     textoBotonMenu: "Solicitar un Retrato",
-    // Imagen principal de la portada (guardada en public/galeria/retratos/obra-principal.jpg)
-    imagenPortada: "./galeria/retratos/retrato-pareja-principal.jpg",
+    // Imagen principal de la portada (guardada en public/galeria/portada/portada.jpg)
+    imagenPortada: "https://ponceart.com/galeria/portada/senores.jpg",
 
     // Los 4 sellos debajo de la portada
     sellosGarantia: [
@@ -51,7 +51,7 @@ export const datosWeb = {
   galeria: {
     titulo: "Galería de Obras",
     subtitulo: "Una colección de retratos y creaciones en grafito, donde cada trazo cuenta una historia.",
-    categorias: ["Todo", "Retratos", "Personas", "Animales", "Cultura", "Paisajes"],
+    categorias: ["Todo", "Retratos", "Parejas", "Animales", "Cultura", "Paisajes"],
 
     obras: [
       {
@@ -105,7 +105,9 @@ export const datosWeb = {
   sobreMi: {
     titulo: "Sobre mí",
     // Cambia esta foto en `public/galeria/foto-artista.jpg` por una foto tuya dibujando
-    fotoArtista: "./galeria/retratos/retrato-pareja-principal.jpg",
+    fotosArtista: ["https://ponceart.com/galeria/sobremi/j1.webp",
+      "https://ponceart.com/galeria/sobremi/j2.webp",
+      "https://ponceart.com/galeria/sobremi/j3.webp",],
     biografia:
       "Soy Jelvis J. Ponce E. (Ponce.Art), artista panameño apasionado por el dibujo en grafito y el hiperrealismo. A través del lápiz busco capturar la esencia, la emoción y los detalles que hacen única a cada persona y momento, entregando cada pieza con su Certificado de Autenticidad oficial.",
     detalles: [
@@ -120,25 +122,19 @@ export const datosWeb = {
   // ==========================================================================
   servicios: {
     titulo: "Servicios",
-    subtitulo: "Puedo crear para ti una obra única y personalizada, con calidad y gran nivel de detalle.",
+    subtitulo: "Elige el estilo y nivel de detalle que deseas para tu obra personalizada en grafito.",
     tarjetas: [
       {
         id: "serv-1",
-        titulo: "Retratos Personalizados",
-        descripcion: "De personas, familia o seres queridos.",
-        imagen: "./galeria/personas/retrato-nina.jpg",
+        titulo: "Obra Hiperrealista",
+        descripcion: "Mezcla de carboncillo y grafito. Su meta es ir más allá del realismo, creando imágenes tan precisas que parecen fotografías de alta resolución",
+        imagen: "https://ponceart.com/galeria/servicios/hiperrealista.jpg",
       },
       {
         id: "serv-2",
-        titulo: "Retratos de Mascotas",
-        descripcion: "Capturo la esencia y personalidad de tu mascota.",
-        imagen: "./galeria/animales/mascota-perro.jpg",
-      },
-      {
-        id: "serv-3",
-        titulo: "Obras por Encargo",
-        descripcion: "Paisajes, arquitectura, cultura panameña y más.",
-        imagen: "./galeria/paisajes/panama-viejo.jpg",
+        titulo: "Obra Realista",
+        descripcion: "La idea es contar la verdad visual: lo que el ojo ve normalmente, con fidelidad pero sin obsesionarse con el detalle microscópico.",
+        imagen: "https://ponceart.com/galeria/servicios/realista.jpg",
       },
     ],
   },
@@ -186,35 +182,96 @@ export const datosWeb = {
     subtitulo: "Selecciona las características de la obra que deseas en un solo vistazo y obtén un estimado inmediato.",
     moneda: "USD",
     notaAclaratoria:
-      "* El valor mostrado es un estimado orientativo. El precio final se confirma al revisar la fotografía de referencia. Toda obra incluye Certificado de Autenticidad con QR.",
+      "* El valor mostrado es un estimado orientativo. Diferirá el precio por mascotas, objetos, estructuras, tipografías adicionales o retratos personalizados al revisar tu fotografía de referencia. Toda obra incluye Certificado de Autenticidad con QR.",
 
-    // Filtro 1: Tamaños disponibles y su precio base en dólares (puedes editar medidas y precios)
+    // Filtro 1: Tamaños originales en pulgadas con tu tabla real de precios por cantidad de personas
     tamanos: [
-      { id: "pequeno", nombre: "Pequeño", medidas: "21 × 28 cm (Carta / A4)", precioBase: 90, tiempoEstimado: "1 a 2 semanas" },
-      { id: "mediano", nombre: "Mediano", medidas: "30 × 40 cm (A3)", precioBase: 150, tiempoEstimado: "2 a 3 semanas" },
-      { id: "grande", nombre: "Grande", medidas: "40 × 50 cm", precioBase: 230, tiempoEstimado: "3 a 4 semanas" },
-      { id: "coleccion", nombre: "Gran Formato", medidas: "50 × 70 cm", precioBase: 340, tiempoEstimado: "4 a 6 semanas" },
+      {
+        id: "8x11",
+        nombre: "8 × 11 pulgadas",
+        medidas: "Recomendado: 1 a 2 personas",
+        maxSujetos: 2,
+        preciosPorSujetos: { 1: 60, 2: 70 },
+        tiempoEstimado: "1 a 2 semanas",
+      },
+      {
+        id: "11x14",
+        nombre: "11 × 14 pulgadas",
+        medidas: "Recomendado: 1 a 3 personas",
+        maxSujetos: 3,
+        preciosPorSujetos: { 1: 85, 2: 105, 3: 125 },
+        tiempoEstimado: "2 a 3 semanas",
+      },
+      {
+        id: "12x15",
+        nombre: "12 × 15 pulgadas",
+        medidas: "Recomendado: 1 a 4 personas",
+        maxSujetos: 4,
+        preciosPorSujetos: { 1: 90, 2: 115, 3: 125, 4: 130 },
+        tiempoEstimado: "3 a 4 semanas",
+      },
     ],
 
-    // Filtro 2: Técnica (Grafito vs Color)
+    // Filtro 2: Técnica (Grafito vs Color — el adicional de $35 se suma solo dentro del Drawer)
     tecnicas: [
-      { id: "grafito", nombre: "Grafito (Blanco y Negro)", recargoPorcentaje: 0, detalle: "Trazos clásicos en grafito y carboncillo" },
-      { id: "color", nombre: "Color Profesional", recargoPorcentaje: 30, detalle: "Lápices policromos de alta gama a color (+30%)" },
+      { id: "grafito", nombre: "Grafito (Blanco y Negro)", costoExtra: 0, detalle: "Trazos clásicos en grafito y carboncillo" },
+      { id: "color", nombre: "Color Profesional", costoExtra: 35, detalle: "Lápices policromos de alta gama a color" },
     ],
 
-    // Filtro 3: Nivel de Detalle (Realismo vs Hiperrealismo)
+    // Filtro 3: Nivel de Detalle (si deseas cobrar un % extra por Hiperrealismo, cambia recargoPorcentaje aquí)
     estilos: [
       { id: "realismo", nombre: "Realismo Artístico", recargoPorcentaje: 0, detalle: "Gran parecido, volumen y expresión natural" },
-      { id: "hiperrealismo", nombre: "Hiperrealismo de Colección", recargoPorcentaje: 35, detalle: "Micro-detalle extremo en poros, luces y texturas (+35%)" },
+      { id: "hiperrealismo", nombre: "Hiperrealismo de Colección", recargoPorcentaje: 0, detalle: "Micro-detalle extremo en poros, luces y texturas" },
     ],
 
     // Filtro 4: Cantidad de Sujetos (Personas / Mascotas / Objetos principales)
     sujetos: [
-      { id: 1, etiqueta: "1 Sujeto", descripcion: "1 persona, mascota u objeto", costoExtra: 0 },
-      { id: 2, etiqueta: "2 Sujetos", descripcion: "Pareja o 2 elementos", costoExtra: 45 },
-      { id: 3, etiqueta: "3 Sujetos", descripcion: "Grupo de 3 integrantes", costoExtra: 90 },
-      { id: 4, etiqueta: "4 o más", descripcion: "Retrato familiar grupal", costoExtra: 135 },
+      { id: 1, etiqueta: "1 Sujeto", descripcion: "1 persona, mascota u objeto" },
+      { id: 2, etiqueta: "2 Sujetos", descripcion: "Pareja o 2 elementos" },
+      { id: 3, etiqueta: "3 Sujetos", descripcion: "Grupo de 3 integrantes" },
+      { id: 4, etiqueta: "4 Sujetos", descripcion: "Retrato familiar grupal" },
     ],
+  },
+
+  // ==========================================================================
+  // 6B. SECCIÓN "MÉTODOS DE PAGO Y ENVÍOS INTERNACIONALES" (VISTA 6B)
+  // ==========================================================================
+  pagosYEnvios: {
+    etiquetaSuperior: "Pagos y Envíos",
+    tituloPagos: "Métodos de Pago",
+    subtituloPagos: "Opciones cómodas y seguras para reservar y cancelar tu obra personalizada.",
+    metodos: [
+      {
+        id: "efectivo",
+        icono: "efectivo",
+        nombre: "Efectivo",
+        descripcion: "Pago presencial al momento de coordinar o recibir tu obra en Panamá.",
+      },
+      {
+        id: "transferencia",
+        icono: "transferencia",
+        nombre: "Transferencia",
+        descripcion: "Transferencias bancarias nacionales e internacionales de forma directa y segura.",
+      },
+      {
+        id: "yappy",
+        icono: "yappy",
+        nombre: "Yappy",
+        descripcion: "Pago rápido e instantáneo desde tu celular en todo Panamá.",
+      },
+    ],
+    politicaAbono: "Para iniciar el arte deberás abonar el 50% y cancelas el resto cuando ya esté terminado.",
+    enviosInternacionales: {
+      etiqueta: "Alcance Internacional",
+      titulo: "Dibujos y Envíos a Otros Países",
+      descripcion:
+        "¿Te encuentras fuera de Panamá? También realizamos retratos y obras por encargo para clientes en el extranjero. Cada dibujo se envía cuidadosamente protegido en embalaje especial rígido con número de seguimiento hacia América, Europa y otros destinos.",
+      destacados: [
+        "Encargos desde cualquier país",
+        "Embalaje de alta protección",
+        "Certificado de Autenticidad QR",
+      ],
+    },
   },
 
   // ==========================================================================
@@ -223,9 +280,9 @@ export const datosWeb = {
   contacto: {
     titulo: "Contacto",
     subtitulo: "¿Te gustaría un retrato personalizado?",
-    whatsappMostrar: "+507 6000-0000", // <-- Pon aquí tu número visible
-    whatsappNumeroLink: "50760000000", // <-- Solo números con el código 507 de Panamá
-    correo: "contacto@ponceart.com", // <-- Pon aquí tu correo real
+    whatsappMostrar: "+507 6489-5501", // <-- Pon aquí tu número visible
+    whatsappNumeroLink: "50764895501", // <-- Solo números con el código 507 de Panamá
+    correo: "ponce.art01@gmail.com", // <-- Pon aquí tu correo real
     instagramUsuario: "@_ponce.art",
     instagramUrl: "https://www.instagram.com/_ponce.art/",
     tiktokUsuario: "@_ponce.art",

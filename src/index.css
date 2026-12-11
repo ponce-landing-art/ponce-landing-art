@@ -10,6 +10,7 @@
 @tailwind utilities;
 
 @layer utilities {
+
   /* Botón dorado degradado estilo referencia (Solicitar Retrato / Ver Galería / Cotizar) */
   .btn-champagne {
     background: linear-gradient(180deg, #E5CCB0 0%, #C6A37B 100%);
@@ -17,6 +18,7 @@
     box-shadow: 0 4px 20px -4px rgba(213, 184, 149, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
     transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .btn-champagne:hover {
     background: linear-gradient(180deg, #EED8BF 0%, #D2B18B 100%);
     box-shadow: 0 8px 28px -3px rgba(213, 184, 149, 0.55);
@@ -40,8 +42,129 @@
     transform: translateY(40px);
     transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
   .reveal-section.is-visible {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+
+
+/* ============================================================================
+   MOVIMIENTO CINEMATOGRÁFICO DE LA PORTADA (KEN BURNS + ENTRADA DE TEXTOS)
+   ============================================================================ */
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.07) translate(-1.5%, -1%);
+  }
+
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-fade-up {
+  opacity: 0;
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 {
+  animation-delay: 0.12s;
+}
+
+.hero-delay-2 {
+  animation-delay: 0.28s;
+}
+
+.hero-delay-3 {
+  animation-delay: 0.44s;
+}
+
+.hero-delay-4 {
+  animation-delay: 0.60s;
+}
+
+/* ============================================================================
+   ANIMACIONES Y SCROLLBAR DE LUJO PARA EL DRAWER INDEPENDIENTE — PONCE.ART
+   ============================================================================ */
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-backdrop {
+  animation: backdropFadeIn 0.25s ease-out forwards;
+}
+
+.drawer-panel {
+  animation: drawerSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.drawer-scroll::-webkit-scrollbar-track {
+  background: #0E0E11;
+}
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(213, 184, 149, 0.3);
+  border-radius: 999px;
+}
+.drawer-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 184, 149, 0.55);
+}
+
+/* Barra de scroll global elegante (oscura y dorada) y prevención de doble scroll */
+html {
+  overflow-x: clip;
+  scrollbar-color: rgba(213, 184, 149, 0.4) #0B0B0C;
+  scrollbar-width: thin;
+}
+html::-webkit-scrollbar {
+  width: 8px;
+}
+html::-webkit-scrollbar-track {
+  background: #0B0B0C;
+}
+html::-webkit-scrollbar-thumb {
+  background: rgba(213, 184, 149, 0.35);
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: rgba(213, 184, 149, 0.65);
 }

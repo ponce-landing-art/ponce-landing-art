@@ -15,6 +15,7 @@ import { Vista3SobreMi } from './components/Vista3SobreMi';
 import { Vista4Servicios } from './components/Vista4Servicios';
 import { Vista5ProcesoTrabajo } from './components/Vista5ProcesoTrabajo';
 import { Vista6Cotizador } from './components/Vista6Cotizador';
+import { Vista6BMetodosEnvios } from './components/Vista6BMetodosEnvios';
 import { Vista7Contacto } from './components/Vista7Contacto';
 
 export default function App() {
@@ -52,7 +53,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0B0B0C] text-[#F5F2EB] overflow-x-hidden">
+    <div className="min-h-screen bg-[#0B0B0C] text-[#F5F2EB] overflow-x-clip">
       {/* Barra superior de progreso de lectura en dorado */}
       <div className="fixed top-0 left-0 right-0 z-[60] h-[3px] bg-transparent pointer-events-none">
         <div
@@ -87,6 +88,11 @@ export default function App() {
       {/* VISTA 6: Cotizador Dinámico en Una Sola Vista */}
       <div className="reveal-section">
         <Vista6Cotizador datos={datosWeb.cotizador} contacto={datosWeb.contacto} />
+      </div>
+
+      {/* VISTA 6B: Métodos de Pago y Envíos Internacionales */}
+      <div className="reveal-section">
+        <Vista6BMetodosEnvios datos={datosWeb.pagosYEnvios} />
       </div>
 
       {/* VISTA 7: Sección "Contacto" y Pie de Página */}

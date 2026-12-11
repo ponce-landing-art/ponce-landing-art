@@ -20,23 +20,19 @@ export function Vista2GaleriaObras({ datos }) {
         return res.json();
       })
       .then((data) => {
-        if (data?.automatico && Array.isArray(data.obras) && data.obras.length > 0) {
-          const imagenesExistentes = new Set((datos.obras || []).map((o) => o.imagen));
-          const nuevasDeHostinger = data.obras.filter((o) => !imagenesExistentes.has(o.imagen));
-          if (nuevasDeHostinger.length > 0) {
-            setListaObras([...datos.obras, ...nuevasDeHostinger]);
-          }
+        if (data?.automatico && Array.isArray(data.obras)) {
+          setListaObras(data.obras);
         }
       })
-      .catch(() => {});
+      .catch(() => { });
   }, [datos.obras]);
 
   const obrasFiltradas =
     categoriaActiva === 'Todo'
       ? listaObras
       : listaObras.filter(
-          (obra) => obra.categoria.toLowerCase() === categoriaActiva.toLowerCase()
-        );
+        (obra) => obra.categoria.toLowerCase() === categoriaActiva.toLowerCase()
+      );
 
   return (
     <section id="galeria" className="gallery-surface py-14 sm:py-20 border-b border-white/10">
@@ -60,11 +56,10 @@ export function Vista2GaleriaObras({ datos }) {
                 key={cat}
                 type="button"
                 onClick={() => setCategoriaActiva(cat)}
-                className={`rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-medium transition-all ${
-                  activo
+                className={`rounded-full px-4 sm:px-5 py-1.5 text-xs sm:text-sm font-medium transition-all ${activo
                     ? 'btn-champagne scale-105'
                     : 'border border-[#D5B895]/30 bg-[#171615] text-[#D6D1C7] hover:border-[#D5B895]'
-                }`}
+                  }`}
               >
                 {cat}
               </button>
