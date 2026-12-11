@@ -195,11 +195,18 @@ if ($fp) {
     fclose($fp);
 }
 
-// 7. ENVÍO DE CORREOS CON CABECERAS SEGURAS Y DISEÑO HTML PONCE.ART
+// 7. ENVÍO ÚNICO Y CONFIABLE CON COPIA OCULTA (Bcc) A TU GMAIL Y A TU BUZÓN DE HOSTINGER
 $correoArtista = 'ponce.art01@gmail.com';
 $remitenteWeb  = 'contacto@ponceart.com';
 $asuntoCliente = 'Tu Cotización de Obra Personalizada — Ponce.Art';
-$asuntoArtista = "Nueva Cotización Web ($" . $precio . " $moneda) — $nombreCliente";
+
+// Evitamos duplicar en Bcc si estás probando con tus propios correos
+$copiasOcultas = array_filter(
+    [$remitenteWeb, $correoArtista],
+    function ($dir) use ($correoCliente) {
+        return strtolower($dir) !== strtolower($correoCliente);
+    }
+);
 
 $nombreHtml  = htmlspecialchars($nombreCliente, ENT_QUOTES, 'UTF-8');
 $tamanoHtml  = htmlspecialchars($tamano, ENT_QUOTES, 'UTF-8');
@@ -207,7 +214,6 @@ $tecnicaHtml = htmlspecialchars($tecnica, ENT_QUOTES, 'UTF-8');
 $estiloHtml  = htmlspecialchars($estilo, ENT_QUOTES, 'UTF-8');
 $sujetosHtml = htmlspecialchars($sujetos, ENT_QUOTES, 'UTF-8');
 $tiempoHtml  = htmlspecialchars($tiempoEstimado, ENT_QUOTES, 'UTF-8');
-$correoHtml  = htmlspecialchars($correoCliente, ENT_QUOTES, 'UTF-8');
 
 $cuerpoHtml = <<<HTML
 <!DOCTYPE html>
@@ -266,21 +272,18 @@ $headersCliente  = "MIME-Version: 1.0\r\n";
 $headersCliente .= "Content-type: text/html; charset=UTF-8\r\n";
 $headersCliente .= "From: Ponce.Art <{$remitenteWeb}>\r\n";
 $headersCliente .= "Reply-To: {$correoArtista}\r\n";
-
-$headersArtista  = "MIME-Version: 1.0\r\n";
-$headersArtista .= "Content-type: text/html; charset=UTF-8\r\n";
-$headersArtista .= "From: Cotizador Ponce.Art <{$remitenteWeb}>\r\n";
-$headersArtista .= "Reply-To: {$correoCliente}\r\n";
-
-$cuerpoArtista = str_replace(
-    "gracias por tu interés en mi arte.",
-    "(Correo del cliente: <strong>{$correoHtml}</strong>) solicitó esta cotización en ponceart.com.",
-    $cuerpoHtml
-);
+if (!empty($copiasOcultas)) {
+    $headersCliente .= "Bcc: " . implode(', ', $copiasOcultas) . "\r\n";
+}
 
 $paramExtra = "-f {$remitenteWeb}";
-$enviadoCliente = @mail($correoCliente, '=?UTF-8?B?' . base64_encode($asuntoCliente) . '?=', $cuerpoHtml, $headersCliente, $paramExtra);
-@mail($correoArtista, '=?UTF-8?B?' . base64_encode($asuntoArtista) . '?=', $cuerpoArtista, $headersArtista, $paramExtra);
+$enviadoCliente = @mail(
+    $correoCliente,
+    '=?UTF-8?B?' . base64_encode($asuntoCliente) . '?=',
+    $cuerpoHtml,
+    $headersCliente,
+    $paramExtra
+);
 
 if ($enviadoCliente) {
     echo json_encode(['ok' => true, 'mensaje' => 'Cotización enviada correctamente.']);
