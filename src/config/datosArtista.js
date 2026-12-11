@@ -59,7 +59,7 @@ export const datosArtista = {
       nombre: "WhatsApp — Encargos",
       usuario: "Contacto Directo",
       descripcion: "Consulta disponibilidad para retratos personalizados",
-      url: "https://wa.me/50768637081", // <-- Pon aquí tu número con código 507
+      url: "https://wa.me/50764895501", // <-- Pon aquí tu número con código 507
       icono: "whatsapp",
       destacado: false,
       activo: true, // <-- Cambia a `true` si deseas mostrar WhatsApp
